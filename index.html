@@ -84,6 +84,46 @@
       text-decoration: none; transition: transform .25s, border-color .25s, box-shadow .25s;
     }
     .service:hover { transform: translateY(-4px); border-color: #c8d3fa; box-shadow: 0 18px 45px rgba(20,35,75,.08); }
+    .service-showcase {
+      grid-column: 1 / -1; min-height: 340px; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr);
+      align-items: center; gap: 36px; padding: 32px; overflow: hidden;
+      background: linear-gradient(118deg, #fff 0%, #fbfcff 45%, #eef2ff 100%);
+    }
+    .showcase-copy { min-width: 0; }
+    .showcase-kicker { margin-top: 25px; color: var(--blue-dark); font-size: 9px; font-weight: 800; letter-spacing: .18em; }
+    .service-showcase h3 { max-width: 500px; margin: 10px 0 11px; color: var(--navy); font: 800 clamp(26px, 3.4vw, 40px)/1.12 Manrope, sans-serif; letter-spacing: -.055em; }
+    .service-showcase p { max-width: 500px; font-size: 14px; }
+    .showcase-tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; padding: 0; list-style: none; }
+    .showcase-tags li { padding: 7px 10px; border: 1px solid #e2e7f4; border-radius: 99px; color: #536078; background: rgba(255,255,255,.78); font-size: 10px; font-weight: 700; }
+    .service-showcase .visit { justify-content: flex-start; gap: 14px; margin-top: 0; padding-top: 23px; }
+    .showcase-preview {
+      position: relative; min-width: 0; padding: 13px; border: 1px solid rgba(25,42,78,.12); border-radius: 17px;
+      background: #111827; box-shadow: 0 22px 50px rgba(26,43,86,.16); transform: rotate(1.5deg);
+      transition: transform .25s ease;
+    }
+    .service-showcase:hover .showcase-preview { transform: rotate(0) translateY(-2px); }
+    .showcase-browserbar { height: 30px; display: flex; align-items: center; gap: 10px; padding: 0 4px 10px; color: #d7dff1; font-size: 9px; }
+    .showcase-dots { display: flex; gap: 4px; }
+    .showcase-dots i { width: 6px; height: 6px; border-radius: 50%; background: #68758a; }
+    .showcase-address { margin-left: auto; padding: 4px 9px; border-radius: 6px; color: #b6c0d1; background: rgba(255,255,255,.08); }
+    .showcase-screen {
+      position: relative; min-height: 215px; overflow: hidden; padding: 20px; border-radius: 10px; color: white;
+      background: radial-gradient(circle at 82% 14%, rgba(82,119,247,.38), transparent 35%),
+                  linear-gradient(135deg, #17243b, #0b1220 66%, #1b2c4b);
+    }
+    .showcase-screen::after { content: ""; position: absolute; right: -42px; bottom: -120px; width: 240px; height: 240px; border: 1px solid rgba(151,177,255,.18); border-radius: 50%; box-shadow: 0 0 0 25px rgba(151,177,255,.035), 0 0 0 52px rgba(151,177,255,.025); }
+    .showcase-brand { display: flex; align-items: center; gap: 9px; color: #d9e2ff; font: 800 11px Manrope, sans-serif; letter-spacing: .13em; }
+    .showcase-brand-mark { display: grid; width: 25px; height: 25px; place-items: center; border: 1px solid rgba(183,199,255,.45); border-radius: 7px; color: white; font-size: 8px; letter-spacing: -.04em; }
+    .showcase-screen-copy { position: relative; z-index: 1; margin-top: 22px; }
+    .showcase-screen-copy small { display: block; color: #aabaff; font-size: 7px; font-weight: 800; letter-spacing: .18em; }
+    .showcase-screen-copy strong { display: block; margin-top: 8px; font: 800 clamp(21px, 3vw, 31px)/1.07 Manrope, sans-serif; letter-spacing: -.045em; }
+    .showcase-screen-copy span { display: block; width: 126px; height: 4px; margin-top: 14px; border-radius: 4px; background: linear-gradient(90deg, #7895ff, #65e0dc); }
+    .showcase-preview-cards { position: absolute; z-index: 1; right: 16px; bottom: 16px; display: grid; gap: 6px; }
+    .showcase-preview-cards span { padding: 7px 9px; border: 1px solid rgba(255,255,255,.18); border-radius: 7px; color: #eff3ff; background: rgba(255,255,255,.08); font-size: 8px; font-weight: 700; backdrop-filter: blur(8px); }
+    .service-chat { grid-column: 1 / -1; min-height: 160px; display: grid; grid-template-columns: 170px minmax(0, 1fr) auto; align-items: center; gap: 24px; }
+    .service-chat .service-top { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .service-chat h3 { margin: 0 0 7px; }
+    .service-chat .visit { margin: 0; padding: 0; }
     .service-top { display: flex; justify-content: space-between; align-items: center; }
     .service-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 13px; background: #f0f3ff; font-size: 20px; }
     .number { color: #9aa3b2; font-size: 10px; font-weight: 800; letter-spacing: .12em; }
@@ -127,6 +167,7 @@
     @media (max-width: 760px) {
       .hero { padding: 84px 0 78px; }
       .section { padding: 64px 0; }
+      .service-showcase { grid-template-columns: 1fr; gap: 24px; }
       .section-head { display: block; }
       .section-head p { margin-top: 12px; }
       .about-grid { grid-template-columns: 1fr; }
@@ -146,6 +187,12 @@
       .hero-meta b { padding: 0 4px; }
       .grid { grid-template-columns: 1fr; }
       .service { min-height: 205px; padding: 23px; }
+      .service-showcase { grid-template-columns: 1fr; gap: 22px; padding: 22px; }
+      .showcase-kicker { margin-top: 18px; }
+      .showcase-screen { min-height: 195px; padding: 17px; }
+      .showcase-preview-cards { right: 11px; bottom: 11px; }
+      .service-chat { grid-template-columns: 1fr; gap: 14px; min-height: 0; }
+      .service-chat .service-top { flex-direction: row; align-items: center; }
       .about-card { padding: 25px; }
       .founder-section { padding: 62px 0 72px; }
       .founder-story { padding: 24px 21px; }
@@ -186,33 +233,44 @@
 
     <section class="shell section" id="services">
       <div class="section-head">
-        <div><div class="section-kicker">The MPOXEL network</div><h2>Platforms & ventures</h2></div>
-        <p>Discover the digital platforms and services currently operating as part of the MPOXEL network.</p>
+        <div><div class="section-kicker">The MPOXEL network</div><h2>Digital experiences, built by MPOXEL.</h2></div>
+        <p>Explore MPOXEL’s web design work and its AI chat platform.</p>
       </div>
-      <div class="grid">
-        <a class="service" href="https://mpoxel.in" target="_blank" rel="noopener noreferrer">
-          <div class="service-top"><span class="service-icon" aria-hidden="true">⌘</span><span class="number">01 / DIGITAL</span></div>
-          <h3>Web Design & Development</h3>
-          <p>Modern 2D and 3D websites, interactive experiences and responsive digital solutions for businesses and projects.</p>
-          <div class="visit"><span>web.mpoxel.in</span><b aria-hidden="true">↗</b></div>
+      <div class="grid featured-grid">
+        <a class="service service-showcase" href="https://web.mpoxel.in/" target="_blank" rel="noopener noreferrer" aria-label="Explore MPOXEL Web at web.mpoxel.in">
+          <div class="showcase-copy">
+            <div class="service-top"><span class="service-icon" aria-hidden="true">⌘</span><span class="number">01 / WEB DESIGN & DEVELOPMENT</span></div>
+            <div class="showcase-kicker">BUILDING DIGITAL EXPERIENCES</div>
+            <h3>Turn a bold idea into a website people remember.</h3>
+            <p>MPOXEL Web creates responsive 2D websites, immersive 3D experiences, brand systems and custom digital products.</p>
+            <ul class="showcase-tags" aria-label="MPOXEL Web capabilities">
+              <li>2D websites</li><li>3D experiences</li><li>Brand systems</li><li>Custom products</li>
+            </ul>
+            <div class="visit"><span>web.mpoxel.in</span><b aria-hidden="true">↗</b></div>
+          </div>
+          <div class="showcase-preview" aria-hidden="true">
+            <div class="showcase-browserbar">
+              <span class="showcase-dots"><i></i><i></i><i></i></span>
+              <span class="showcase-address">web.mpoxel.in</span>
+            </div>
+            <div class="showcase-screen">
+              <div class="showcase-brand"><span class="showcase-brand-mark">MPX</span><span>MPOXEL WEB</span></div>
+              <div class="showcase-screen-copy">
+                <small>BUILDING DIGITAL EXPERIENCES</small>
+                <strong>Ideas into<br>experiences.</strong>
+                <span></span>
+              </div>
+              <div class="showcase-preview-cards"><span>2D websites</span><span>3D experiences</span></div>
+            </div>
+          </div>
         </a>
-        <a class="service" href="https://food.mpoxel.in" target="_blank" rel="noopener noreferrer">
-          <div class="service-top"><span class="service-icon" aria-hidden="true">✳</span><span class="number">02 / FOOD</span></div>
-          <h3>MPOXEL Food</h3>
-          <p>A food-ordering and cloud-kitchen venture supporting food listings and local ordering through a digital platform.</p>
-          <div class="visit"><span>food.mpoxel.in</span><b aria-hidden="true">↗</b></div>
-        </a>
-        <a class="service" href="https://chat.mpoxel.in" target="_blank" rel="noopener noreferrer">
-          <div class="service-top"><span class="service-icon" aria-hidden="true">✧</span><span class="number">03 / AI</span></div>
-          <h3>MPOXEL AI Chat</h3>
-          <p>An AI-powered chat platform designed to give visitors a simple interface for asking questions and exploring ideas.</p>
+        <a class="service service-chat" href="https://chat.mpoxel.in/" target="_blank" rel="noopener noreferrer">
+          <div class="service-top"><span class="service-icon" aria-hidden="true">✧</span><span class="number">02 / AI</span></div>
+          <div class="service-chat-copy">
+            <h3>MPOXEL AI Chat</h3>
+            <p>Ask questions, explore ideas, research topics and build projects in one place.</p>
+          </div>
           <div class="visit"><span>chat.mpoxel.in</span><b aria-hidden="true">↗</b></div>
-        </a>
-        <a class="service" href="https://games.mpoxel.in" target="_blank" rel="noopener noreferrer">
-          <div class="service-top"><span class="service-icon" aria-hidden="true">◈</span><span class="number">04 / ENTERTAINMENT</span></div>
-          <h3>MPOXEL Games</h3>
-          <p>A collection of games and interactive experiences developed and published under the MPOXEL name.</p>
-          <div class="visit"><span>games.mpoxel.in</span><b aria-hidden="true">↗</b></div>
         </a>
       </div>
     </section>
@@ -228,7 +286,7 @@
 
       <div class="about-card">
         <div class="section-kicker">About MPOXEL</div>
-        <p><strong>MPOXEL</strong> is an independent business founded by Manvir Sharma. It brings together digital platforms and projects spanning web development, food services, AI chat, games and related applications. Each venture has its own purpose while contributing to a wider, connected ecosystem.</p>
+        <p><strong>MPOXEL</strong> is an independent business founded by Manvir Sharma. It brings together web design and development, AI chat, and related digital projects. Each platform has its own purpose while contributing to a wider, connected ecosystem.</p>
       </div>
     </section>
 
